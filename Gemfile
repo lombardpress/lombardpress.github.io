@@ -1,14 +1,5 @@
-source 'https://rubygems.org'
-#ruby '2.3.1'
-ruby RUBY_VERSION
-gem "jekyll", "~> 3.4.0"
-gem 'kramdown'
-gem 'rack-jekyll'
-gem 'rake'
-#gem 'puma'
+source "https://rubygems.org"
 
-gem 'jekyll-babel'
-gem 'jekyll-redirect-from'
-
-gem 'rack-rewrite'
-gem 'github-pages'
+# Matches what GitHub Pages runs: https://pages.github.com/versions/
+gem "github-pages", group: :jekyll_plugins
+gem "webrick" # needed by `jekyll serve` on Ruby 3+

@@ -1,28 +1,120 @@
 ---
-layout: page
+layout: home
 title: LombardPress
-permalink: /
+redirect_from:
+  - /applications-publications/
 ---
+{%- assign viewers = site.viewers | sort: "order" -%}
+{%- assign featured = viewers | where: "featured", true -%}
+{%- assign lead = featured | first -%}
+{%- comment -%} Featured viewers: the first gets a large card, the next two a pair, any after that a large mirrored card. {%- endcomment -%}
+{%- assign extra_big = featured | slice: 3, 10 -%}
+{%- assign minor = viewers | where_exp: "v", "v.featured != true" -%}
 
+<section class="wrap hero">
+  <div class="hero__text">
+    <p class="eyebrow">A publisher of reading interfaces</p>
+    <h1 class="hero__title">Reading interfaces for the <span class="accent">scholastic tradition.</span></h1>
+    <p class="hero__lede">LombardPress builds viewers, readers and print tools for medieval texts. Each one reads the same open data from the Scholastic Commentaries and Texts Archive, so one corpus can be read in many ways.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#viewers">Explore the viewers</a>
+      <a class="btn btn--ghost" href="#toolkit">Build your own</a>
+    </div>
+  </div>
+  <div class="hero__art">
+    <div class="hero__panel" aria-hidden="true"></div>
+    <div class="hero__disc" aria-hidden="true"></div>
+    <img class="shot" src="{{ '/assets/img/viewers/reading-room.jpg' | relative_url }}" alt="The SCTA Reading Room showing Peter Plaoul's Lectio 1 beside its citation panel" width="1440" height="900">
+    <div class="hero__inset">
+      <img class="shot" src="{{ '/assets/img/viewers/reader.jpg' | relative_url }}" alt="The LBP Reader showing the same lectio" width="1440" height="900">
+    </div>
+  </div>
+</section>
 
-<div class="home">
-<p>
-  LombardPress is the publishing component of a digital ecosystem designed to help facilitate
-  a new kind of editing and publication of historical texts.
-</p>
+<section class="standards" aria-label="Standards">
+  <div class="wrap standards__inner">
+    <span class="standards__label">Built on open standards</span>
+    <span class="standards__item">SCTA linked data</span>
+    <span class="standards__item">IIIF images</span>
+    <span class="standards__item">TEI transcriptions</span>
+    <span class="standards__item">Open source</span>
+  </div>
+</section>
 
-<p>
-  The primary focus of LombardPress is to facilitate the publication,
-  dissemination, and study of scholastic commentaries and texts.
-  LombardPress applications and publications are designed to use and publish information
-  made available via emerging scholarly standards and APIs.
-  In particular, we rely on the
-  <a href="https://scta.info">Scholastic Commentaries and Text Archive (SCTA)</a>
-  ontology, RDF Database, and accompanying APIs,
-  as well as the <a href="http://iiif.io">International Image Interoperability Framework</a> API.
-  Because these applications are built to understand common standards,
-  LombardPress applications are designed to be re-usable for any data set
-  that follows the same standards for data creation and dissemination.
-  <a href="/applications-publications/">See the growing list of LombardPress applications.</p>
+<section id="viewers" class="wrap section" style="padding-bottom: 0">
+  <div class="section__head">
+    <div>
+      <p class="eyebrow">The viewers</p>
+      <h2 class="section__title">One archive, read many ways.</h2>
+    </div>
+    <p class="section__aside">Each viewer is made for a different kind of reader: the student, the scholar, the paleographer, the press.</p>
+  </div>
 
-</div>
+  {% include feature-card.html item=lead %}
+
+  <div class="grid-2">
+    {% for v in featured offset: 1 limit: 2 %}
+    <article class="card viewer-card">
+      <img class="shot" src="{{ v.screenshot | relative_url }}" alt="{{ v.screenshot_alt | escape }}" width="1440" height="900" loading="lazy">
+      <div class="viewer-card__title">
+        <h3><a href="{{ v.url | relative_url }}">{{ v.title }}</a></h3>
+        {% include status.html status=v.status %}
+      </div>
+      <p>{{ v.summary }}</p>
+      <a class="more-link" href="{{ v.url | relative_url }}">About {{ v.title | replace: "The ", "the " }} →</a>
+    </article>
+    {% endfor %}
+  </div>
+
+  {% for big in extra_big %}
+  <div style="margin-top: 24px">{% include feature-card.html item=big reverse=true lazy=true %}</div>
+  {% endfor %}
+
+  <div class="grid-4">
+    {% for v in minor %}
+    <a class="mini-card" href="{{ v.url | relative_url }}">
+      <span class="glyph" aria-hidden="true">{{ v.glyph }}</span>
+      <h3>{{ v.title }}</h3>
+      <p>{{ v.summary }}</p>
+      {% include status.html status=v.status %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="approach" class="band" style="margin-top: 104px">
+  <div class="wrap section band__inner">
+    <div class="band__text">
+      <p class="eyebrow">The approach</p>
+      <h2 class="section__title">Data apart from display.</h2>
+      <p>The SCTA publishes the texts, manuscripts and their links as open data. LombardPress only presents them. Because no viewer owns the data, a new viewer can be built for a new kind of reader without touching the archive, and any project that publishes to the same standards can use these viewers too.</p>
+      <a href="https://scta.info">How the SCTA publishes data <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="flow" role="img" aria-label="Diagram: the SCTA publishes texts, codices, people and citations through its APIs, IIIF and SPARQL; the Reader, the Reading Room, the citation index, Las Casas and your own viewer all read from them.">
+      <div class="flow__source"><strong>SCTA</strong><span>texts · codices · people · citations</span></div>
+      <div class="flow__line"></div>
+      <div class="flow__apis"><span>/api/corpus</span><span>/resource</span><span>IIIF</span><span>SPARQL</span></div>
+      <div class="flow__line"></div>
+      <div class="flow__viewers"><span>Reader</span><span>Reading Room</span><span>Index</span><span>Las Casas</span><span class="flow__yours">Yours</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit" class="wrap section toolkit">
+  <div class="toolkit__text">
+    <p class="eyebrow">Build your own viewer</p>
+    <h2 class="section__title">Start from the same parts.</h2>
+    <p>Every LombardPress viewer is assembled from one component library. Give a component the address of an SCTA text and it fetches and displays it, with its citation, in your own page and your own style.</p>
+    <div class="toolkit__links">
+      <a href="https://components.lombardpress.org">Component docs <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/{{ site.github_org }}">Source on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="card code-card">
+    <div class="code-card__name">my-viewer.jsx</div>
+<pre><code><span class="tok-k">import</span> { Citation, TextView } <span class="tok-k">from</span> <span class="tok-s">"lbp-components"</span>
+
+&lt;Citation tresourceid=<span class="tok-s">"http://scta.info/resource/lectio1/critical/transcription"</span> /&gt;
+&lt;TextView tresourceid=<span class="tok-s">"http://scta.info/resource/l1-cpspfs/critical/transcription"</span> /&gt;</code></pre>
+  </div>
+</section>

@@ -1,0 +1,92 @@
+// Home page sections.
+
+.hero { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 88px; padding-bottom: 80px; }
+.hero__text { flex: 1 1 420px; min-width: 0; }
+.hero__title { font-size: clamp(44px, 6.4vw, 72px); line-height: 1.02; letter-spacing: -0.025em; }
+.hero__title .accent { color: var(--brand); font-size: 1.08em; }
+.hero__lede { margin-top: 28px; font-size: 19px; line-height: 1.6; color: var(--text-2); max-width: 520px; }
+.hero .btn-row { margin-top: 36px; }
+
+.hero__art { flex: 1 1 520px; min-width: 0; position: relative; padding: 0 0 56px 40px; }
+.hero__panel { position: absolute; right: -20px; top: -36px; width: 80%; height: 84%; background: var(--brand); border-radius: 18px; }
+.hero__disc { position: absolute; left: 8px; top: 40%; width: 96px; height: 96px; border-radius: 50%; background: var(--gold); }
+.hero__inset { position: absolute; left: 0; bottom: 0; width: 58%; z-index: 1; }
+.hero__inset .shot { border: 6px solid var(--surface); }
+
+.standards { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.standards__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 48px; padding-top: 28px; padding-bottom: 28px; }
+.standards__label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.standards__item { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+
+.section { padding-top: 104px; padding-bottom: 104px; }
+.section__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px; }
+.section__head > div { max-width: 640px; }
+.section__title { font-size: clamp(34px, 4.2vw, 48px); line-height: 1.08; }
+.section__aside { max-width: 380px; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+
+// Viewer cards
+.feature { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 40px; }
+.feature__shot { flex: 1.4 1 480px; min-width: 0; }
+.feature__body { flex: 1 1 300px; min-width: 0; }
+.feature__body h3 { margin: 16px 0 12px; font-size: 36px; }
+.feature__body p { font-size: 16px; line-height: 1.65; color: var(--text-2); }
+.feature__meta { margin-top: 20px !important; font-size: 13px !important; color: var(--muted) !important; }
+.feature .more-link { margin-top: 24px; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 320px)"}, 1fr)); gap: 24px; margin-top: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 200px)"}, 1fr)); gap: 24px; margin-top: 24px; }
+
+.viewer-card { padding: 32px; display: flex; flex-direction: column; }
+.viewer-card__title { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+.viewer-card__title h3 { font-size: 28px; }
+.viewer-card p { margin-top: 12px; font-size: 15px; line-height: 1.65; color: var(--text-2); }
+.viewer-card .more-link { margin-top: auto; padding-top: 20px; }
+.viewer-card h3 a { color: inherit; }
+
+.mini-card { padding: 28px; border: 1px solid var(--rule); border-radius: var(--radius); display: flex; flex-direction: column; gap: 10px; transition: border-color .15s ease, transform .15s ease; color: inherit; }
+.mini-card:hover { border-color: var(--brand); transform: translateY(-2px); color: inherit; }
+.mini-card h3 { margin-top: 8px; font-size: 22px; }
+.mini-card p { font-size: 14px; line-height: 1.6; color: var(--text-2); }
+.mini-card .status { margin-top: auto; align-self: flex-start; }
+
+// Approach band (dark in both themes)
+.band { background: var(--band); color: var(--band-text); }
+.band .eyebrow { color: var(--gold); }
+.band h2 { color: var(--band-text); }
+.band__inner { display: flex; flex-wrap: wrap; gap: 64px; align-items: center; }
+.band__text { flex: 1 1 380px; min-width: 0; }
+.band__text p { margin-top: 24px; font-size: 17px; line-height: 1.7; color: var(--band-text-2); }
+.band__text a { display: inline-block; margin-top: 28px; color: var(--gold); font-weight: 600; }
+.band__text a:hover { color: #F5C866; }
+
+.flow { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; }
+.flow__source { padding: 22px 24px; border: 1px solid var(--band-rule); border-radius: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.flow__source strong { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.flow__source span { font-size: 13px; color: var(--band-muted); }
+.flow__line { height: 32px; width: 1px; background: var(--band-rule); margin-left: 40px; }
+.flow__apis { padding: 16px 24px; border: 1px dashed var(--band-rule); border-radius: 10px; display: flex; flex-wrap: wrap; gap: 10px 20px; font-family: var(--font-mono); font-size: 13px; color: var(--band-text-2); }
+.flow__viewers { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.flow__viewers span { padding: 16px; background: var(--band-2); border-radius: 10px; font-size: 14px; }
+.flow__viewers .flow__yours { background: var(--gold); color: var(--gold-ink); font-weight: 600; }
+
+// Toolkit
+.toolkit { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+.toolkit__text { flex: 1 1 380px; min-width: 0; }
+.toolkit__text p { margin-top: 24px; font-size: 17px; line-height: 1.7; color: var(--text-2); }
+.toolkit__links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 28px; font-weight: 600; font-size: 15px; }
+.code-card { flex: 1 1 460px; min-width: 0; overflow: hidden; }
+.code-card__name { padding: 12px 20px; border-bottom: 1px solid var(--rule); font-size: 12px; font-weight: 500; color: var(--muted); }
+.code-card pre { margin: 0; padding: 24px 20px; font-size: 14px; line-height: 1.75; color: var(--ink); overflow-x: auto; }
+.code-card .tok-k { color: var(--brand); }
+.code-card .tok-s { color: var(--exp-fg); }
+
+@media (max-width: 600px) {
+  .hero { padding-top: 56px; gap: 40px; }
+  .hero__art { padding-left: 16px; }
+  .section { padding-top: 72px; padding-bottom: 72px; }
+  .feature { padding: 20px; gap: 24px; }
+  .viewer-card { padding: 20px; }
+  .flow__line { margin-left: 24px; }
+}
+
+.feature--reverse { flex-direction: row-reverse; }

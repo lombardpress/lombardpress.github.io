@@ -1,0 +1,3 @@
+{%- assign s = include.status | default: "live" -%}
+{%- capture label -%}{% case s %}{% when "live" %}Live{% when "experiment" %}Experiment{% when "service" %}Service{% when "toolkit" %}Toolkit{% else %}{{ s | capitalize }}{% endcase %}{%- endcapture -%}
+<span class="status status--{{ s }}">{{ label }}</span>

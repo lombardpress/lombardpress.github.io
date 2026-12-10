@@ -1,0 +1,73 @@
+---
+layout: default
+---
+<section class="wrap viewer-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/#viewers' | relative_url }}">Viewers</a><span aria-hidden="true">/</span>{{ page.title }}</nav>
+  <div class="viewer-head__row">
+    <div>
+      {% include status.html status=page.status %}
+      <h1>{{ page.title }}</h1>
+      {% if page.tagline %}<p class="viewer-head__tagline">{{ page.tagline }}</p>{% endif %}
+    </div>
+    <div class="btn-row">
+      {% if page.launch_url %}<a class="btn btn--primary" href="{{ page.launch_url }}">{{ page.launch_label | default: "Open" }} <span aria-hidden="true">↗</span></a>{% endif %}
+      {% if page.source_url %}<a class="btn btn--ghost" href="{{ page.source_url }}">Source</a>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  {% if page.screenshot %}
+  <figure class="viewer-hero" style="margin: 0">
+    <img class="shot" src="{{ page.screenshot | relative_url }}" alt="{{ page.screenshot_alt | escape }}" width="1440" height="900">
+    {% if page.caption %}<figcaption>{{ page.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>{% endif %}
+  </figure>
+  {% else %}
+  <div class="viewer-hero viewer-hero--type" aria-hidden="true"><span class="glyph">{{ page.glyph }}</span></div>
+  {% endif %}
+</section>
+
+<section class="wrap viewer-body">
+  <div class="viewer-body__main">
+    <div class="prose">
+      {{ content }}
+    </div>
+    {% if page.features %}
+    <div class="features">
+      {% for f in page.features %}
+      <div>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% if page.facts %}
+  <aside class="viewer-body__aside">
+    <dl class="card facts">
+      {% for fact in page.facts %}
+      <div><dt>{{ fact.label }}</dt><dd>{{ fact.value | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd></div>
+      {% endfor %}
+    </dl>
+  </aside>
+  {% endif %}
+</section>
+
+{%- assign others = site.viewers | where_exp: "v", "v.url != page.url" | where_exp: "v", "v.screenshot" | sort: "order" %}
+{% if others.size > 0 %}
+<section class="related">
+  <div class="wrap">
+    <h2>Other ways to read the same texts</h2>
+    <div class="grid-2" style="margin-top: 0">
+      {% for v in others limit: 2 %}
+      <a class="card related-card" href="{{ v.url | relative_url }}">
+        <img class="shot" src="{{ v.screenshot | relative_url }}" alt="" width="1440" height="900" loading="lazy">
+        <div class="related-card__title">{{ v.title }}</div>
+        <div class="related-card__line">{{ v.card_line }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

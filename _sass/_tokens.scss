@@ -1,0 +1,68 @@
+// LombardPress design tokens.
+// Verdigris and saffron: kept deliberately apart from scta.info's parchment and rubric,
+// so the publisher and the archive read as two different houses.
+
+:root {
+  --ground: #F1F4F2;
+  --surface: #FFFFFF;
+  --surface-2: #E2EAE6;
+  --rule: #D3DDD8;
+  --ink: #0D1F1C;
+  --text: #22332F;
+  --text-2: #3C4E4A;
+  --muted: #4F615C;
+  --brand: #0F6B5F;
+  --brand-hover: #0A4D44;
+  --gold: #F0B94D;
+  --gold-ink: #0D1F1C;
+
+  // Always-dark band (the "approach" section), same in both themes.
+  --band: #0D1F1C;
+  --band-2: #163C37;
+  --band-text: #F1F4F2;
+  --band-text-2: #CFDED9;
+  --band-muted: #9DB5AE;
+  --band-rule: #4C6B64;
+
+  --live-bg: #E1EFE6;   --live-fg: #1F5B39;
+  --exp-bg: #FBEFD3;    --exp-fg: #7A5208;
+  --svc-bg: #E0ECF3;    --svc-fg: #1E4E6E;
+
+  --shadow-shot: 0 1px 0 rgba(13, 31, 28, .08), 0 24px 48px -24px rgba(13, 31, 28, .35);
+
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-accent: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --max: 1200px;
+  --gutter: 24px;
+  --radius: 12px;
+
+  color-scheme: light;
+}
+
+@mixin dark-tokens {
+  --ground: #0B1715;
+  --surface: #12231F;
+  --surface-2: #172B27;
+  --rule: #26403A;
+  --ink: #EEF4F1;
+  --text: #D7E3DF;
+  --text-2: #B5C7C1;
+  --muted: #95ABA4;
+  --brand: #5CC3B1;
+  --brand-hover: #8AD8CA;
+  --band: #06100E;
+  --band-2: #12302B;
+  --live-bg: #183A2A;   --live-fg: #9FDDB6;
+  --exp-bg: #3A2E12;    --exp-fg: #F3D28A;
+  --svc-bg: #15303F;    --svc-fg: #A9D2EA;
+  --shadow-shot: 0 1px 0 rgba(0, 0, 0, .3), 0 24px 48px -24px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include dark-tokens; }
+}
+:root[data-theme="dark"] { @include dark-tokens; }

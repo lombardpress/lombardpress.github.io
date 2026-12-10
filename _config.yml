@@ -1,31 +1,68 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely need to edit after that.
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# 'jekyll serve'. If you change this file, please restart the server process.
+# LombardPress.org
+# Built by GitHub Pages from `master` (see Gemfile: the github-pages gem pins the same
+# Jekyll and plugins). Run locally with `bundle exec jekyll serve`.
 
-# Site settings
 title: LombardPress
-email: jeffreycwitt@gmail.com
-description: > # this means to ignore newlines until "baseurl:"
+tagline: Reading interfaces for the scholastic tradition
+description: >-
+  LombardPress builds viewers, readers and print tools for medieval texts, all reading
+  the same open data from the Scholastic Commentaries and Texts Archive (SCTA).
+url: "https://lombardpress.org"
+baseurl: ""
+lang: en
+contact: "jcwitt [at] loyola [dot] edu"
+github_org: lombardpress
+twitter:
+  username: jeffreycwitt
 
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "http://lombardpress.github.io" # the base hostname & protocol for your site
-twitter_username: jeffreycwitt
-github_username:  lombardpress
+# Old images live in this S3 bucket; the archived posts reference it.
 assets_url: "https://s3.amazonaws.com/lum-faculty-jcwitt-public/"
 
-
 permalink: pretty
-
-# Build settings
 markdown: kramdown
 
-exclude: ['config.ru', 'Gemfile', 'Gemfile.lock', 'vendor', 'Procfile', 'Rakefile']
-
-
-# gems
-plugins_dir:
-  - jekyll-babel
+plugins:
   - jekyll-redirect-from
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+collections:
+  viewers:
+    output: true
+    permalink: /viewers/:name/
+
+defaults:
+  - scope: { type: viewers }
+    values: { layout: viewer }
+  # Old posts are kept only so that links to them keep working. Nothing on the site
+  # links to them, and they are kept out of search engines and the sitemap.
+  - scope: { type: posts }
+    values: { layout: post, archived: true, sitemap: false }
+  - scope: { path: events }
+    values: { archived: true, sitemap: false }
+  - scope: { path: slides }
+    values: { archived: true, sitemap: false }
+  - scope: { path: dokieli }
+    values: { archived: true, sitemap: false }
+  - scope: { path: posts }
+    values: { archived: true, sitemap: false }
+  - scope: { path: index_old.html }
+    values: { archived: true, sitemap: false }
+  - scope: { path: javascripts }
+    values: { sitemap: false }
+  - scope: { path: feed.xml }
+    values: { sitemap: false }
+  - scope: { path: 404.md }
+    values: { sitemap: false }
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - Procfile
+  - Rakefile
+  - config.ru
+  - README.md
+  - .ruby-version
+  - .ruby-gemset
+  - .travis.yml

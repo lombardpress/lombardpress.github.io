@@ -1,0 +1,11 @@
+{%- assign big = include.item -%}
+<article class="card feature{% if include.reverse %} feature--reverse{% endif %}">
+  <div class="feature__shot"><img class="shot" src="{{ big.screenshot | relative_url }}" alt="{{ big.screenshot_alt | escape }}" width="1440" height="900"{% if include.lazy %} loading="lazy"{% endif %}></div>
+  <div class="feature__body">
+    {% include status.html status=big.status %}
+    <h3>{{ big.title }}</h3>
+    <p>{{ big.summary }}</p>
+    {% if big.card_meta %}<p class="feature__meta">{{ big.card_meta }}</p>{% endif %}
+    <a class="more-link" href="{{ big.url | relative_url }}">{% if big.about_label %}{{ big.about_label }}{% else %}About {% if big.short_title %}the {{ big.short_title }}{% else %}{{ big.title }}{% endif %}{% endif %} →</a>
+  </div>
+</article>
