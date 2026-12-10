@@ -4,6 +4,7 @@ order: 7
 status: experiment
 glyph: "q̄"
 screenshot: /assets/img/viewers/paleographinator.jpg
+thumbnail: /assets/img/viewers/paleographinator-thumb.jpg
 screenshot_alt: The Paleographinator showing opus and omnipotens in Reims, Bibliothèque municipale, ms. 506 (1412), each line image softly marked where the word falls, with its transcription spread beneath it
 tagline: How scribes wrote a word, codex by codex, century by century.
 summary: Search a Latin word and see it in the hand of every manuscript and early printed book that has it, in date order.

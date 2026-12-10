@@ -18,7 +18,8 @@ uses, so what builds here builds there. Ruby version: `.ruby-version`.
 - `_viewers/*.md`: one file per viewer. Its front matter (title, status, screenshot,
   facts, features, `order`, `featured`) drives the home page cards and the viewer's own
   page at `/viewers/<name>/`. **To add a viewer, add a file here.** Screenshots go in
-  `assets/img/viewers/` (1440×900 JPEG).
+  `assets/img/viewers/` (1440×900 JPEG). A small home-page card shows `thumbnail` (a tighter
+  16:10 crop, e.g. 960×600) or else the screenshot, or else the viewer's `glyph`.
 - `index.html`: the home page.
 - `_layouts/`: `default` (shell), `home`, `viewer`, `page`, `post` (archived posts).
   `slide` and `dokieli` are the old reveal.js and dokieli layouts, left as they were.

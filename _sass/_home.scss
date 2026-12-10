@@ -48,6 +48,9 @@
 .mini-card h3 { margin-top: 8px; font-size: 22px; }
 .mini-card p { font-size: 14px; line-height: 1.6; color: var(--text-2); }
 .mini-card .status { margin-top: auto; align-self: flex-start; }
+// Same-sized thumbnail on every small card: the screenshot if there is one, else the viewer's symbol on a tile.
+.mini-card__thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 6px; }
+.mini-card__thumb--type { display: flex; align-items: center; justify-content: center; background: var(--surface); border: 1px solid var(--rule); }
 
 // Approach band (dark in both themes)
 .band { background: var(--band); color: var(--band-text); }

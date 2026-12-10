@@ -73,7 +73,12 @@ redirect_from:
   <div class="grid-4">
     {% for v in minor %}
     <a class="mini-card" href="{{ v.url | relative_url }}">
-      <span class="glyph" aria-hidden="true">{{ v.glyph }}</span>
+      {%- assign thumb = v.thumbnail | default: v.screenshot %}
+      {%- if thumb %}
+      <img class="shot mini-card__thumb" src="{{ thumb | relative_url }}" alt="" width="1440" height="900" loading="lazy">
+      {%- else %}
+      <span class="mini-card__thumb mini-card__thumb--type" aria-hidden="true"><span class="glyph">{{ v.glyph }}</span></span>
+      {%- endif %}
       <h3>{{ v.title }}</h3>
       <p>{{ v.summary }}</p>
       {% include status.html status=v.status %}
